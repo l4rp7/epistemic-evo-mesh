@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "epistemic-evo-mesh"
+version = "0.1.0"
+description = "Disagreement-aware evolutionary discovery loop with a Federated Scientific Delta Mesh and MCP connectors."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+]
+
+[project.optional-dependencies]
+torch = ["torch>=2.1"]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+epistemic-mcp = "epistemic_evo_mesh.mcp_server:main"
+epistemic-bench = "epistemic_evo_mesh.peptide_domain:run_cli"
+
+[tool.setuptools.packages.find]
+where = ["src"]
