@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "epistemic-delta-mesh": {
+      "command": "python3",
+      "args": ["-m", "epistemic_evo_mesh.mcp_server"],
+      "env": {
+        "PYTHONPATH": "src"
+      }
+    }
+  }
+}
