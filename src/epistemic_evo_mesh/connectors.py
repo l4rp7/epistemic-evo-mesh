@@ -11,6 +11,7 @@ from datetime import datetime, timedelta, timezone
 from typing import List, Tuple
 
 from .core import DeltaRecord, OutcomeStatus
+from .embeddings import EmbeddingProvider, default_embedder
 
 USER_AGENT = (
     "Mozilla/5.0 (compatible; Google-Agent; "
@@ -35,11 +36,14 @@ def _infer_status_and_score(text: str) -> Tuple[OutcomeStatus, float]:
     return "CONFIRMED", 0.75
 
 
-def _text_to_feature_vec(text: str, dim: int = 6) -> Tuple[float, ...]:
-    """Deterministic hashed projection (replace with ESM/SciBERT embeddings in prod)."""
-    digest = hashlib.sha256(text.encode("utf-8")).digest()
-    vals = [((digest[i] / 255.0) * 2.0 - 1.0) for i in range(dim)]
-    return tuple(round(v, 5) for v in vals)
+def _text_to_feature_vec(
+    text: str,
+    dim: int = 6,
+    embedder: EmbeddingProvider | None = None,
+) -> Tuple[float, ...]:
+    """Embeds scientific text via Gemini/ESM-2/SciBERT or SpectralNGram fallback."""
+    prov = embedder or default_embedder(dim=dim)
+    return prov.embed(text)
 
 
 def _http_get(url: str, timeout: int = 20) -> str:

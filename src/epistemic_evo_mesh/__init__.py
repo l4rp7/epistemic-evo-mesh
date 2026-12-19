@@ -11,6 +11,13 @@ from .connectors import (
     BiorxivDeltaConnector,
     OpenAlexDeltaConnector,
 )
+from .embeddings import (
+    GeminiEmbeddingProvider,
+    LocalHFEmbedder,
+    SpectralNGramEmbedder,
+    cosine_similarity,
+    default_embedder,
+)
 from .peptide_domain import PeptideFeaturizer, biophysical_ground_truth
 
 __all__ = [

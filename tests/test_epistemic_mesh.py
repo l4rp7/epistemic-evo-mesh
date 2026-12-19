@@ -95,5 +95,13 @@ class TestEpistemicEvoMesh(unittest.TestCase):
         self.assertTrue(0.0 < mid < 1.0)
 
 
+    def test_semantic_embedding_similarity(self):
+        from epistemic_evo_mesh.embeddings import SpectralNGramEmbedder, cosine_similarity
+        emb = SpectralNGramEmbedder(dim=32)
+        v_amp1 = emb.embed("cationic amphipathic antimicrobial peptide helix")
+        v_amp2 = emb.embed("amphipathic antimicrobial peptide membrane helix")
+        v_other = emb.embed("quantum gravity black hole horizon entropy")
+        self.assertGreater(cosine_similarity(v_amp1, v_amp2), cosine_similarity(v_amp1, v_other))
+
 if __name__ == "__main__":
     unittest.main()
