@@ -18,6 +18,7 @@ from .embeddings import (
     cosine_similarity,
     default_embedder,
 )
+from .axiom_inverter import AxiomInversionEngine, InvertedProposal
 from .peptide_domain import PeptideFeaturizer, biophysical_ground_truth
 
 __all__ = [

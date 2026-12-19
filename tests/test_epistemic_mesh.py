@@ -103,5 +103,16 @@ class TestEpistemicEvoMesh(unittest.TestCase):
         v_other = emb.embed("quantum gravity black hole horizon entropy")
         self.assertGreater(cosine_similarity(v_amp1, v_amp2), cosine_similarity(v_amp1, v_other))
 
+    def test_contradiction_triggered_axiom_inversion(self):
+        from epistemic_evo_mesh.axiom_inverter import AxiomInversionEngine
+        from epistemic_evo_mesh.core import ContradictionEvent
+        failed = "ILLIVLLIVLLIVLLI"
+        y_fail = biophysical_ground_truth(failed)
+        ev = ContradictionEvent("abc", 0.91, y_fail, abs(0.91 - y_fail), "NULL_RESULT", "lab://1", 0.0)
+        prop = AxiomInversionEngine(seed=7).invert(ev, failed_sequence=failed, n_proposals=4)
+        self.assertEqual(len(prop.mutated_sequences), 4)
+        best_mut = max(biophysical_ground_truth(s) for s in prop.mutated_sequences)
+        self.assertGreater(best_mut, y_fail)
+
 if __name__ == "__main__":
     unittest.main()
